@@ -43,9 +43,16 @@ For every node `n`:
 ## Build & Run
 
 ```powershell
+# Lecture style (free functions matching cmsc-123 bst.cpp)
 g++ -std=c++17 -Wall -Wextra bst-friends-forever/bst.cpp -o bst.exe
 .\bst.exe
+
+# Alternative OOP class implementation (with transplant & ~BST)
+g++ -std=c++17 -Wall -Wextra bst-friends-forever/bst-class-alt.cpp -o bst_alt.exe
+.\bst_alt.exe
 ```
 
-- **Code:** [`bst.cpp`](bst.cpp)
+- **Lecture-Style Code:** [`bst.cpp`](bst.cpp)
+- **Alternative OOP Code:** [`bst-class-alt.cpp`](bst-class-alt.cpp)
+- **Related Coursework MP:** [**MP 11 — Parent-Linked BST (`ancestor`, `descendant`, `successor`, `predecessor`)**](https://github.com/Llenoxinn/Data-Structures-Machine-Problems/tree/main/MP%2011)
 - **Full Notes:** [`../treeNotes.md`](../treeNotes.md)

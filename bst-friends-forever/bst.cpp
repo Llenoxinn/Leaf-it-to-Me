@@ -1,278 +1,220 @@
 #include <cassert>
 #include <iostream>
 #include <queue>
-#include <vector>
 
 using namespace std;
 
-class BSTNode {
+// Directly follows the CMSC 123 lecture bst.cpp style
+class node {
 public:
     int item;
-    BSTNode *left;
-    BSTNode *right;
-    BSTNode *parent;
+    node *left, *right, *parent;
 
-    BSTNode(int x) {
+    node(int x) {
         item = x;
         left = right = parent = NULL;
     }
 };
 
-class BST {
-private:
-    BSTNode *root;
-
-    void rinsertHelper(BSTNode **r, BSTNode *parentNode, int x) {
-        if (*r == NULL) {
-            *r = new BSTNode(x);
-            (*r)->parent = parentNode;
-            return;
-        }
-        if (x < (*r)->item) {
-            rinsertHelper(&((*r)->left), *r, x);
-        } else if (x > (*r)->item) {
-            rinsertHelper(&((*r)->right), *r, x);
-        }
+void preOrder(node *r) {
+    if (r != NULL) {
+        cout << r->item << " ";
+        preOrder(r->left);
+        preOrder(r->right);
     }
+}
 
-    bool rsearchHelper(BSTNode *r, int x) {
-        if (r == NULL) return false;
+void inOrder(node *r) {
+    if (r != NULL) {
+        inOrder(r->left);
+        cout << r->item << " ";
+        inOrder(r->right);
+    }
+}
+
+void postOrder(node *r) {
+    if (r != NULL) {
+        postOrder(r->left);
+        postOrder(r->right);
+        cout << r->item << " ";
+    }
+}
+
+void levelOrder(node *r) {
+    if (r == NULL) return;
+    queue<node*> q;
+    q.push(r);
+    while (!q.empty()) {
+        node *d = q.front();
+        q.pop();
+        cout << d->item << " ";
+        if (d->left != NULL) q.push(d->left);
+        if (d->right != NULL) q.push(d->right);
+    }
+    cout << "\n";
+}
+
+// Iterative insert (sets parent pointers)
+void insert(node **r, int x) {
+    node *n = new node(x);
+    if (*r == NULL) {
+        *r = n;
+        return;
+    }
+    node *curr = *r;
+    node *prev = NULL;
+    while (curr != NULL) {
+        prev = curr;
+        if (x < curr->item) curr = curr->left;
+        else curr = curr->right;
+    }
+    if (x < prev->item) prev->left = n;
+    else prev->right = n;
+    n->parent = prev;
+}
+
+// Recursive insert (links parent pointer on return, matching MP 11)
+void rinsert(node **r, int x) {
+    if (*r == NULL) {
+        *r = new node(x);
+        return;
+    }
+    if (x < (*r)->item) {
+        rinsert(&((*r)->left), x);
+        (*r)->left->parent = *r;
+    } else {
+        rinsert(&((*r)->right), x);
+        (*r)->right->parent = *r;
+    }
+}
+
+int count(node *n) {
+    if (n == NULL) return 0;
+    return 1 + count(n->left) + count(n->right);
+}
+
+int height(node *n) {
+    if (n == NULL) return -1;
+    int lh = height(n->left);
+    int rh = height(n->right);
+    return 1 + (lh > rh ? lh : rh);
+}
+
+bool search(node *r, int x) {
+    while (r != NULL) {
         if (x == r->item) return true;
-        if (x < r->item) return rsearchHelper(r->left, x);
-        return rsearchHelper(r->right, x);
+        if (x < r->item) r = r->left;
+        else r = r->right;
+    }
+    return false;
+}
+
+bool rsearch(node *r, int x) {
+    if (r == NULL) return false;
+    if (x == r->item) return true;
+    if (x < r->item) return rsearch(r->left, x);
+    return rsearch(r->right, x);
+}
+
+node *findNode(node *r, int x) {
+    while (r != NULL) {
+        if (x == r->item) return r;
+        if (x < r->item) r = r->left;
+        else r = r->right;
+    }
+    return NULL;
+}
+
+int minimum(node *r) {
+    if (r == NULL) throw 404;
+    while (r->left != NULL) r = r->left;
+    return r->item;
+}
+
+int maximum(node *r) {
+    if (r == NULL) throw 404;
+    while (r->right != NULL) r = r->right;
+    return r->item;
+}
+
+// Lecture quiz: inorder successor
+node *successor(node *n) {
+    if (n == NULL) return NULL;
+    if (n->right != NULL) {
+        node *curr = n->right;
+        while (curr->left != NULL) curr = curr->left;
+        return curr;
+    }
+    node *p = n->parent;
+    while (p != NULL && n == p->right) {
+        n = p;
+        p = p->parent;
+    }
+    return p;
+}
+
+// Simple 3-case remove (leaf, 1 child, 2 children)
+bool removeNode(node **r, int x) {
+    node *z = findNode(*r, x);
+    if (z == NULL) return false;
+
+    // Case 3: two children -> copy inorder successor, then delete successor
+    if (z->left != NULL && z->right != NULL) {
+        node *succ = z->right;
+        while (succ->left != NULL) succ = succ->left;
+        z->item = succ->item;
+        z = succ; // succ has at most a right child (reduces to Case 1 or 2)
     }
 
-    int countHelper(BSTNode *n) {
-        if (n == NULL) return 0;
-        return 1 + countHelper(n->left) + countHelper(n->right);
-    }
+    // Case 1 (0 children) or Case 2 (1 child)
+    node *child = (z->left != NULL) ? z->left : z->right;
+    if (child != NULL) child->parent = z->parent;
 
-    int heightHelper(BSTNode *n) {
-        if (n == NULL) return -1;
-        int lh = heightHelper(n->left);
-        int rh = heightHelper(n->right);
-        return 1 + (lh > rh ? lh : rh);
+    if (z->parent == NULL) {
+        *r = child;
+    } else if (z->parent->left == z) {
+        z->parent->left = child;
+    } else {
+        z->parent->right = child;
     }
+    delete z;
+    return true;
+}
 
-    void inOrderHelper(BSTNode *r, vector<int> &out) {
-        if (r == NULL) return;
-        inOrderHelper(r->left, out);
-        out.push_back(r->item);
-        inOrderHelper(r->right, out);
-    }
-
-    void destroyHelper(BSTNode *n) {
-        if (n == NULL) return;
-        destroyHelper(n->left);
-        destroyHelper(n->right);
-        delete n;
-    }
-
-    // Replace subtree rooted at u with subtree rooted at v
-    void transplant(BSTNode *u, BSTNode *v) {
-        if (u->parent == NULL) {
-            root = v;
-        } else if (u == u->parent->left) {
-            u->parent->left = v;
-        } else {
-            u->parent->right = v;
-        }
-        if (v != NULL) {
-            v->parent = u->parent;
-        }
-    }
-
-public:
-    BST() {
-        root = NULL;
-    }
-
-    ~BST() {
-        destroyHelper(root);
-        root = NULL;
-    }
-
-    void insert(int x) {
-        if (root == NULL) {
-            root = new BSTNode(x);
-            return;
-        }
-        BSTNode *curr = root;
-        BSTNode *prev = NULL;
-        while (curr != NULL) {
-            prev = curr;
-            if (x == curr->item) return; // ignore duplicates
-            if (x < curr->item) curr = curr->left;
-            else curr = curr->right;
-        }
-        BSTNode *n = new BSTNode(x);
-        n->parent = prev;
-        if (x < prev->item) prev->left = n;
-        else prev->right = n;
-    }
-
-    void rinsert(int x) {
-        rinsertHelper(&root, NULL, x);
-    }
-
-    BSTNode *findNode(int x) {
-        BSTNode *curr = root;
-        while (curr != NULL) {
-            if (x == curr->item) return curr;
-            if (x < curr->item) curr = curr->left;
-            else curr = curr->right;
-        }
-        return NULL;
-    }
-
-    bool search(int x) {
-        return findNode(x) != NULL;
-    }
-
-    bool rsearch(int x) {
-        return rsearchHelper(root, x);
-    }
-
-    BSTNode *minNode(BSTNode *r) {
-        if (r == NULL) return NULL;
-        while (r->left != NULL) r = r->left;
-        return r;
-    }
-
-    BSTNode *maxNode(BSTNode *r) {
-        if (r == NULL) return NULL;
-        while (r->right != NULL) r = r->right;
-        return r;
-    }
-
-    int minimum() {
-        BSTNode *m = minNode(root);
-        if (m == NULL) throw 404;
-        return m->item;
-    }
-
-    int maximum() {
-        BSTNode *m = maxNode(root);
-        if (m == NULL) throw 404;
-        return m->item;
-    }
-
-    // Lecture quiz: inorder successor using parent pointers
-    BSTNode *successor(BSTNode *n) {
-        if (n == NULL) return NULL;
-        if (n->right != NULL) return minNode(n->right);
-        BSTNode *p = n->parent;
-        while (p != NULL && n == p->right) {
-            n = p;
-            p = p->parent;
-        }
-        return p;
-    }
-
-    BSTNode *predecessor(BSTNode *n) {
-        if (n == NULL) return NULL;
-        if (n->left != NULL) return maxNode(n->left);
-        BSTNode *p = n->parent;
-        while (p != NULL && n == p->left) {
-            n = p;
-            p = p->parent;
-        }
-        return p;
-    }
-
-    // Bug-free 3-case remove (safe for ~BST())
-    bool remove(int x) {
-        BSTNode *z = findNode(x);
-        if (z == NULL) return false;
-
-        if (z->left == NULL) {
-            // Case 1 (leaf) & Case 2 (right child only)
-            transplant(z, z->right);
-            delete z;
-        } else if (z->right == NULL) {
-            // Case 2 (left child only)
-            transplant(z, z->left);
-            delete z;
-        } else {
-            // Case 3 (two children): copy inorder successor and splice it out
-            BSTNode *succ = minNode(z->right);
-            z->item = succ->item;
-            transplant(succ, succ->right);
-            delete succ;
-        }
-        return true;
-    }
-
-    int count() {
-        return countHelper(root);
-    }
-
-    int height() {
-        return heightHelper(root);
-    }
-
-    vector<int> inOrder() {
-        vector<int> out;
-        inOrderHelper(root, out);
-        return out;
-    }
-
-    void levelOrder() {
-        if (root == NULL) return;
-        queue<BSTNode*> q;
-        q.push(root);
-        while (!q.empty()) {
-            BSTNode *d = q.front();
-            q.pop();
-            cout << d->item << " ";
-            if (d->left != NULL) q.push(d->left);
-            if (d->right != NULL) q.push(d->right);
-        }
-        cout << "\n";
-    }
-};
+void destroyTree(node *n) {
+    if (n == NULL) return;
+    destroyTree(n->left);
+    destroyTree(n->right);
+    delete n;
+}
 
 int main() {
-    // Lecture insert sequence: 50, 25, 36, 10, 80, 91, 84, 29
-    BST tree;
+    node *tree = NULL;
     int vals[] = {50, 25, 36, 10, 80, 91, 84, 29};
-    for (int i = 0; i < 8; i++) tree.insert(vals[i]);
+    for (int i = 0; i < 8; i++) insert(&tree, vals[i]);
 
-    assert(tree.count() == 8);
-    assert(tree.minimum() == 10);
-    assert(tree.maximum() == 91);
-    assert(tree.height() == 3);
-    assert(tree.search(84) && tree.rsearch(29));
-    assert(!tree.search(52));
+    assert(count(tree) == 8);
+    assert(height(tree) == 3);
+    assert(minimum(tree) == 10);
+    assert(maximum(tree) == 91);
+    assert(search(tree, 84) && rsearch(tree, 29) && !search(tree, 52));
+    assert(successor(findNode(tree, 36))->item == 50);
+    assert(successor(findNode(tree, 91)) == NULL);
 
-    // Successor & Predecessor checks
-    assert(tree.successor(tree.findNode(36))->item == 50);
-    assert(tree.successor(tree.findNode(50))->item == 80);
-    assert(tree.successor(tree.findNode(91)) == NULL);
-    assert(tree.predecessor(tree.findNode(50))->item == 36);
+    // Case 1 (leaf), Case 2 (1 child), Case 3 (2 children)
+    assert(removeNode(&tree, 84));
+    assert(removeNode(&tree, 80));
+    rinsert(&tree, 60);
+    rinsert(&tree, 55);
+    assert(removeNode(&tree, 50));
+    assert(!search(tree, 50) && search(tree, 55));
 
-    // Case 1: remove leaf (84)
-    assert(tree.remove(84));
-    assert(!tree.search(84));
-    assert(tree.count() == 7);
+    cout << "Level order: ";
+    levelOrder(tree);
+    cout << "Inorder:     ";
+    inOrder(tree);
+    cout << "\nAll lecture-style BST assertions passed.\n";
 
-    // Case 2: remove 1-child node (80 -> child 91)
-    assert(tree.remove(80));
-    assert(!tree.search(80));
-    assert(tree.findNode(91)->parent == tree.findNode(50));
-
-    // Case 3: remove 2-children root (50)
-    tree.rinsert(60);
-    tree.rinsert(55);
-    assert(tree.remove(50));
-    assert(!tree.search(50));
-    vector<int> expected = {10, 25, 29, 36, 55, 60, 91};
-    assert(tree.inOrder() == expected);
-
-    cout << "Level order after removals: ";
-    tree.levelOrder();
-    cout << "Inorder: ";
-    for (int x : tree.inOrder()) cout << x << " ";
-    cout << "\nAll BST assertions passed (destructor will run cleanly).\n";
+    destroyTree(tree);
     return 0;
 }
