@@ -1,0 +1,18 @@
+# AI / agent instruction and session files
+claude.md
+CLAUDE.md
+agents.md
+AGENTS.md
+.remember/
+
+# Course slides / copyrighted professor materials
+*.pdf
+cmsc-123/
+
+# Compiled binaries and object files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.pdb
