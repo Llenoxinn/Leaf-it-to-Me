@@ -1,0 +1,110 @@
+#include <cassert>
+#include <iostream>
+#include <queue>
+#include <stack>
+#include <vector>
+
+using namespace std;
+
+class TreeNode {
+public:
+    int item;
+    TreeNode *left, *right;
+    TreeNode(int x) : item(x), left(NULL), right(NULL) {}
+};
+
+template <class T>
+class QueueADT {
+private:
+    queue<T> q;
+public:
+    void enqueue(T x) { q.push(x); }
+    void dequeue() { q.pop(); }
+    T front() { return q.front(); }
+    bool isEmpty() { return q.empty(); }
+    int getSize() { return (int)q.size(); }
+};
+
+template <class T>
+class StackADT {
+private:
+    stack<T> s;
+public:
+    void push(T x) { s.push(x); }
+    void pop() { s.pop(); }
+    T top() { return s.top(); }
+    bool isEmpty() { return s.empty(); }
+};
+
+vector<int> maxPerLevel(TreeNode *root) {
+    vector<int> ans;
+    if (root == NULL) return ans;
+    QueueADT<TreeNode*> q;
+    q.enqueue(root);
+    while (!q.isEmpty()) {
+        int sz = q.getSize();
+        int levelMax = q.front()->item;
+        for (int i = 0; i < sz; i++) {
+            TreeNode *curr = q.front();
+            q.dequeue();
+            if (curr->item > levelMax) levelMax = curr->item;
+            if (curr->left != NULL) q.enqueue(curr->left);
+            if (curr->right != NULL) q.enqueue(curr->right);
+        }
+        ans.push_back(levelMax);
+    }
+    return ans;
+}
+
+vector<int> zigzagOrder(TreeNode *root) {
+    vector<int> ans;
+    if (root == NULL) return ans;
+    QueueADT<TreeNode*> q;
+    StackADT<int> rev;
+    q.enqueue(root);
+    bool leftToRight = true;
+
+    while (!q.isEmpty()) {
+        int sz = q.getSize();
+        for (int i = 0; i < sz; i++) {
+            TreeNode *curr = q.front();
+            q.dequeue();
+            if (leftToRight) ans.push_back(curr->item);
+            else rev.push(curr->item);
+            if (curr->left != NULL) q.enqueue(curr->left);
+            if (curr->right != NULL) q.enqueue(curr->right);
+        }
+        while (!rev.isEmpty()) {
+            ans.push_back(rev.top());
+            rev.pop();
+        }
+        leftToRight = !leftToRight;
+    }
+    return ans;
+}
+
+void destroyTree(TreeNode *n) {
+    if (n == NULL) return;
+    destroyTree(n->left);
+    destroyTree(n->right);
+    delete n;
+}
+
+int main() {
+    TreeNode *r = new TreeNode(10);
+    r->left = new TreeNode(20);
+    r->right = new TreeNode(30);
+    r->left->left = new TreeNode(40);
+    r->left->right = new TreeNode(50);
+    r->right->left = new TreeNode(60);
+    r->right->right = new TreeNode(70);
+
+    vector<int> expMax = {10, 30, 70};
+    vector<int> expZig = {10, 30, 20, 40, 50, 60, 70};
+    assert(maxPerLevel(r) == expMax);
+    assert(zigzagOrder(r) == expZig);
+
+    cout << "Part 2.03 ADT Level Stats & Zigzag: passed\n";
+    destroyTree(r);
+    return 0;
+}
