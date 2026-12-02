@@ -1,10 +1,10 @@
 # Leaf-It-To-Me
 
-A comprehensive study repository for learning, implementing, and mastering **Tree** data structures and algorithms in **C++** — covering **Binary Trees**, **Tree Traversals & Expression Trees**, **Binary Search Trees (BST)**, **AVL Trees**, **Splay Trees**, a **22-problem LeetCode Tree Playbook**, and a **CMSC 123 Long Exam Reviewer**.
+A comprehensive study repository for learning, implementing, and mastering **Tree** data structures and algorithms in **C++** — covering **Binary Trees**, **Tree Traversals & Expression Trees**, **Binary Search Trees (BST)**, **AVL Trees**, **Splay Trees**, a **40-problem LeetCode Binary Tree & BST Playbook** (with dual standard & zero-STL raw-array implementations plus an **8-problem Black-Box BST ADT Suite**), and a **CMSC 123 Long Exam Reviewer**.
 
 ## Overview
 
-This repository organizes the entire **Tree ADT** curriculum into clean, standalone topic folders (with lecture-faithful primary implementations and extended `*-alt.cpp` alternatives), complete illustrated study notes with dry-run traces, LeetCode pattern practice, and exam-style Implementation + Application drills.
+This repository organizes the entire **Tree ADT** curriculum into clean, standalone topic folders (with lecture-faithful primary implementations and extended `*-alt.cpp` alternatives), complete illustrated study notes with dry-run traces, LeetCode pattern practice, black-box ADT consumers (`ArrayBST` vs. `BalancedAVL`), and exam-style Implementation + Application drills.
 
 ### Repository Structure
 
@@ -16,7 +16,12 @@ Leaf-It-To-Me/
 ├── pre-order-post-order-pour-me-another/      # Traversals (pre/in/post/level order, expression trees)
 ├── bst-friends-forever/                       # BST (search, min, max, insert, remove, height, successor)
 ├── avlanche/                                  # Self-balancing trees (AVL rotations/delete + Splay trees)
-├── tree-mendous/                              # 22-problem LeetCode Tree Playbook (8 Easy, 8 Med, 6 Hard)
+├── tree-mendous/                              # 40-problem LeetCode Playbook (14 Easy, 16 Med, 10 Hard) + adt/
+│   ├── README.md                              # Pattern cheat sheet, 40-problem index & -solved tracker
+│   ├── easy/                                  # 14 Easy problems (each with .md, .cpp, -array.cpp)
+│   ├── medium/                                # 16 Medium problems (each with .md, .cpp, -array.cpp)
+│   ├── hard/                                  # 10 Hard problems (each with .md, .cpp, -array.cpp)
+│   └── adt/                                   # Black-Box BST ADT Suite (tree_adt.hpp + 8 problems)
 └── cmsc123/                                   # CMSC 123 Long Exam Reviewer (Part 1, Part 2 & Mock Exam)
 ```
 
@@ -34,7 +39,7 @@ Leaf-It-To-Me/
   - `avl.cpp` — Lecture / MP 12-style AVL Tree (`height`, `balance`, `LL`/`RR`/`LR`/`RL` rotations, probe-counted lookup).
   - `avl-with-delete-alt.cpp` — Alternative full AVL Tree supporting bottom-up rebalancing on both `insert` and `remove`.
   - `splay.cpp` — Self-adjusting **Splay Tree** (`zig`, `zig-zig`, `zig-zag`, `access`, `split`, `join`, `insert`, `remove`).
-- [`tree-mendous/`](tree-mendous/README.md) — **DSA & LeetCode Tree Playbook**: 22 classic LeetCode Tree problems (**8 Easy, 8 Medium, 6 Hard**) organized by pattern-recognition triggers (DFS height/diameter, BFS level/right-view/vertical-order, BST invariants/k-th/LCA/delete/recover, construct/serialize, post-order DP & tree cameras), each with a dedicated `.md` walkthrough/trace and verified standalone `.cpp` solution.
+- [`tree-mendous/`](tree-mendous/README.md) — **DSA & LeetCode Binary Tree & BST Playbook**: **40 classic LeetCode problems** (**14 Easy, 16 Medium, 10 Hard**, flagging problems confirmed solved on `Acetylsphae` with `-solved` folders). Every problem ships with a full `.md` thinking blueprint & trace, a dual-solution index-arena `.cpp` (no `std::set`/`std::map`, no `const`/`static`/globals/`Node*`), and a pure zero-STL raw-array `-array.cpp`. Includes [`tree-mendous/adt/`](tree-mendous/adt/README.md) showcasing strict black-box ADT separation across `ArrayBST` and `BalancedAVL` (`adt/tree_adt.hpp`) over 8 curated problems.
 - [`cmsc123/`](cmsc123/README.md) — **CMSC 123 Trees Long Exam Reviewer**: Modeled directly on the two 50-point CMSC 123 exam sections:
   - **Part 1 — Implementation (6 drills):** Twisted internal implementations under strict time/space/helper-ban constraints (`insertUnique` without `search()`, $O(1)$-space iterative `~BST()`, parent-pointer `successor`/`ancestor`/`descendant`, augmented `subtreeSize`, full AVL rotations & delete, MP 10 expression trees, and Splay `split`/`join`).
   - **Part 2 — Application (6 drills):** Pure black-box ADT-only solutions (`BST`, `AVL`, `Queue`, `Stack`, `List`) + full Exam 2C-style time complexity showdowns across Unsorted List, Sorted Array, Unbalanced BST, AVL, and Splay Trees.
@@ -57,27 +62,27 @@ Let $n$ = number of nodes and $h$ = tree height ($\lfloor \log_2 n \rfloor \le h
 
 ## Build & Run
 
-Every `.cpp` file in this repository is standalone and compiles cleanly with zero warnings under C++17 (`g++ -std=c++17 -Wall -Wextra`).
+Every `.cpp` file in this repository is standalone and compiles cleanly with zero warnings under C++17 (`g++ -std=c++17 -Wall -Wextra -Werror`).
 
 ```bash
-g++ -std=c++17 -Wall -Wextra bst-friends-forever/bst.cpp -o bst
+g++ -std=c++17 -Wall -Wextra -Werror bst-friends-forever/bst.cpp -o bst
 ./bst
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra bst-friends-forever/bst.cpp -o bst.exe
+g++ -std=c++17 -Wall -Wextra -Werror bst-friends-forever/bst.cpp -o bst.exe
 .\bst.exe
 ```
 
-Try other core modules the same way:
+Try other core modules, playbook problems, and ADT consumers the same way:
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra binary-we-meet-again/binTree.cpp -o binTree.exe; .\binTree.exe
-g++ -std=c++17 -Wall -Wextra pre-order-post-order-pour-me-another/expression-tree.cpp -o expr.exe; .\expr.exe
-g++ -std=c++17 -Wall -Wextra avlanche/avl.cpp -o avl.exe; .\avl.exe
-g++ -std=c++17 -Wall -Wextra avlanche/splay.cpp -o splay.exe; .\splay.exe
+g++ -std=c++17 -Wall -Wextra -Werror binary-we-meet-again/binTree.cpp -o binTree.exe; .\binTree.exe
+g++ -std=c++17 -Wall -Wextra -Werror avlanche/avl.cpp -o avl.exe; .\avl.exe
+g++ -std=c++17 -Wall -Wextra -Werror tree-mendous/medium/16-balance-a-binary-search-tree/16-balance-a-binary-search-tree-array.cpp -o dsw.exe; .\dsw.exe
+g++ -std=c++17 -Wall -Wextra -Werror tree-mendous/adt/07-contains-duplicate-iii/07-contains-duplicate-iii.cpp -o adt_dup3.exe; .\adt_dup3.exe
 ```
 
 ## Study Topics
@@ -86,7 +91,8 @@ g++ -std=c++17 -Wall -Wextra avlanche/splay.cpp -o splay.exe; .\splay.exe
 - [x] Preorder, Inorder, Postorder (recursive & iterative), Level-Order BFS & Expression Trees ([`pre-order-post-order-pour-me-another/`](pre-order-post-order-pour-me-another/README.md))
 - [x] BST `search`, `min`/`max`, `insert`, 3-case `remove`, `successor`/`predecessor` & destructor safety ([`bst-friends-forever/`](bst-friends-forever/README.md))
 - [x] AVL balance factors, `LL`/`RR`/`LR`/`RL` rotations, AVL deletion & Splay Tree `zig`/`zig-zig`/`zig-zag` ([`avlanche/`](avlanche/README.md))
-- [x] 22 DSA & LeetCode Tree Problems across Easy, Medium & Hard ([`tree-mendous/`](tree-mendous/README.md))
+- [x] 40 DSA & LeetCode Binary Tree & BST Problems across Easy, Medium & Hard with raw-array twins ([`tree-mendous/`](tree-mendous/README.md))
+- [x] 8 Black-Box BST ADT Problems comparing interchangeable `ArrayBST` and `BalancedAVL` ([`tree-mendous/adt/`](tree-mendous/adt/README.md))
 - [x] CMSC 123 Exam Prep — Twisted Implementations, ADT-Only Applications & 100-pt Mock Exam ([`cmsc123/`](cmsc123/README.md))
 
 ## Related Repositories
