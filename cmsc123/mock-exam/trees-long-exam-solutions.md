@@ -11,16 +11,16 @@ Compare your hand-written solutions against the reference answers below. Pay clo
 #### Reference C++ Solution
 ```cpp
 bool bst::insertUnique(int x) {
-    if (root == nullptr) {
-        root = new node(x, nullptr);
+    if (root == NULL) {
+        root = new node(x, NULL);
         size++;
         return true;
     }
 
     node* cur = root;
-    node* par = nullptr;
+    node* par = NULL;
 
-    while (cur != nullptr) {
+    while (cur != NULL) {
         par = cur;
         if (x == cur->item) {
             return false;            // duplicate detected in the same pass!
@@ -46,7 +46,7 @@ bool bst::insertUnique(int x) {
 - **Time:** $O(h)$ — follows a single root-to-leaf path (`h` comparisons at most).
 - **Auxiliary Space:** $O(1)$ — only `cur`, `par`, and `fresh` pointers; zero recursion.
 - **Grading Breakdown (15 pts):**
-  - Empty-tree base case (`root == nullptr`, `parent = nullptr`, `size++`): **3 pts**
+  - Empty-tree base case (`root == NULL`, `parent = NULL`, `size++`): **3 pts**
   - Iterative walk tracking `par` and `cur` with no `search()` call: **5 pts**
   - Rejecting duplicates (`x == cur->item` returns `false` without allocating or incrementing `size`): **4 pts**
   - Attaching `fresh` to `par->left` / `par->right`, setting `fresh->parent = par`, `size++`, returning `true`: **3 pts**
@@ -60,23 +60,23 @@ bool bst::insertUnique(int x) {
 ```cpp
 bst::~bst() {
     node* cur = root;
-    while (cur != nullptr) {
-        if (cur->left != nullptr) {
+    while (cur != NULL) {
+        if (cur->left != NULL) {
             cur = cur->left;                // descend left first
-        } else if (cur->right != nullptr) {
+        } else if (cur->right != NULL) {
             cur = cur->right;               // else descend right
         } else {
             // cur is a leaf -> unlink from parent, climb up, delete leaf
             node* par = cur->parent;
-            if (par != nullptr) {
-                if (par->left == cur) par->left = nullptr;
-                else                  par->right = nullptr;
+            if (par != NULL) {
+                if (par->left == cur) par->left = NULL;
+                else                  par->right = NULL;
             }
             delete cur;
             cur = par;
         }
     }
-    root = nullptr;
+    root = NULL;
     size = 0;
 }
 ```
@@ -86,8 +86,8 @@ bst::~bst() {
 - Therefore, total loop steps $\le 2n - 1 = \mathbf{O(n)}$ time, using only two pointers (`cur`, `par`) = **$\mathbf{O(1)}$ extra space**!
 - **Alternative $O(1)$-space technique (Right-Rotation Spine Flattening — works even *without* `parent` pointers!):**
   ```cpp
-  while (root != nullptr) {
-      if (root->left != nullptr) {
+  while (root != NULL) {
+      if (root->left != NULL) {
           node* L = root->left;
           root->left = L->right;
           L->right = root;
@@ -104,7 +104,7 @@ bst::~bst() {
 - **Grading Breakdown (5 pts):**
   - Correctly frees all nodes in $O(n)$ time without calling `remove()` or any helper: **2 pts**
   - Strictly $O(1)$ extra space (no recursion, no `stack`/`queue`): **2 pts**
-  - Unlinks child from `par` before `delete` (avoiding dangling pointer re-entry!) and resets `root = nullptr; size = 0;`: **1 pt**
+  - Unlinks child from `par` before `delete` (avoiding dangling pointer re-entry!) and resets `root = NULL; size = 0;`: **1 pt**
 
 ---
 
@@ -120,29 +120,29 @@ private:
     int size2;
 
 public:
-    DualBST() : root1(nullptr), root2(nullptr), size1(0), size2(0) {}
+    DualBST() : root1(NULL), root2(NULL), size1(0), size2(0) {}
 
     ~DualBST() {
         node* roots[2] = {root1, root2};
         for (int i = 0; i < 2; i++) {
             node* cur = roots[i];
-            while (cur != nullptr) {
-                if (cur->left != nullptr) {
+            while (cur != NULL) {
+                if (cur->left != NULL) {
                     cur = cur->left;
-                } else if (cur->right != nullptr) {
+                } else if (cur->right != NULL) {
                     cur = cur->right;
                 } else {
                     node* par = cur->parent;
-                    if (par != nullptr) {
-                        if (par->left == cur) par->left = nullptr;
-                        else                  par->right = nullptr;
+                    if (par != NULL) {
+                        if (par->left == cur) par->left = NULL;
+                        else                  par->right = NULL;
                     }
                     delete cur;
                     cur = par;
                 }
             }
         }
-        root1 = root2 = nullptr;
+        root1 = root2 = NULL;
         size1 = size2 = 0;
     }
 
@@ -152,14 +152,14 @@ public:
         node*& root = (treeIndex == 1) ? root1 : root2;
         int& sz     = (treeIndex == 1) ? size1 : size2;
 
-        if (root == nullptr) {
-            root = new node(data, nullptr);
+        if (root == NULL) {
+            root = new node(data, NULL);
             sz++;
             return;
         }
         node* cur = root;
-        node* par = nullptr;
-        while (cur != nullptr) {
+        node* par = NULL;
+        while (cur != NULL) {
             par = cur;
             if (data < cur->item) cur = cur->left;
             else                  cur = cur->right;
@@ -175,10 +175,10 @@ public:
         if (treeIndex != 1 && treeIndex != 2) return -1; // or throw
         node*& root = (treeIndex == 1) ? root1 : root2;
         int& sz     = (treeIndex == 1) ? size1 : size2;
-        if (root == nullptr) return -1;
+        if (root == NULL) return -1;
 
         node* cur = root;
-        while (cur->left != nullptr) {
+        while (cur->left != NULL) {
             cur = cur->left;
         }
 
@@ -187,10 +187,10 @@ public:
 
         if (cur == root) {
             root = rightChild;
-            if (root != nullptr) root->parent = nullptr;
+            if (root != NULL) root->parent = NULL;
         } else {
             cur->parent->left = rightChild;
-            if (rightChild != nullptr) rightChild->parent = cur->parent;
+            if (rightChild != NULL) rightChild->parent = cur->parent;
         }
 
         delete cur;
@@ -201,11 +201,11 @@ public:
 ```
 
 #### Grading Breakdown (20 pts)
-- **Class declaration (5 pts):** Separate `root1`, `root2`, `size1`, `size2` (or `node* roots[2]; int sizes[2];`) + constructor initializing all to `nullptr`/`0`.
+- **Class declaration (5 pts):** Separate `root1`, `root2`, `size1`, `size2` (or `node* roots[2]; int sizes[2];`) + constructor initializing all to `NULL`/`0`.
 - **`~DualBST()` (5 pts):** Frees **both** trees completely with no leaks and resets pointers/sizes.
 - **`insert(int treeIndex, int data)` (5 pts):** Routes cleanly by `treeIndex`, handles empty tree, maintains `parent` and `size` in $O(h)$ time, $O(1)$ space.
 - **`extractMin(int treeIndex)` (5 pts):** Walks `cur->left` to leftmost node, promotes `cur->right` cleanly for **both** `cur == root` and `cur != root`, updates `rightChild->parent`, deletes `cur`, decrements `size`, returns `minVal`.
-- **Classic Trap in `extractMin`:** Forgetting the case where the **root itself is the minimum** (it has no left child, so `cur == root` and `cur->parent == nullptr` — dereferencing `cur->parent->left` would **segfault**!).
+- **Classic Trap in `extractMin`:** Forgetting the case where the **root itself is the minimum** (it has no left child, so `cur == root` and `cur->parent == NULL` — dereferencing `cur->parent->left` would **segfault**!).
 
 ---
 
@@ -246,7 +246,7 @@ avlNode* leftRotate(avlNode* x) {
 }
 
 avlNode* rebalance(avlNode* u) {
-    if (u == nullptr) return nullptr;
+    if (u == NULL) return NULL;
     u->height = 1 + maxInt(h(u->left), h(u->right));
     int balance = bf(u);
 

@@ -18,8 +18,8 @@ struct node {
     node* left;
     node* right;
     node* parent;
-    node(int x, node* p = nullptr)
-        : item(x), left(nullptr), right(nullptr), parent(p) {}
+    node(int x, node* p = NULL)
+        : item(x), left(NULL), right(NULL), parent(p) {}
 };
 ```
 
@@ -38,7 +38,7 @@ Implement the destructor of the parent-linked Binary Search Tree (`node* root; i
 - **Constraints:**
   1. Must run in **$O(n)$ time** and **$O(1)$ extra space** (no recursion, no auxiliary `stack`, `queue`, or `vector`).
   2. You are **NOT allowed** to call `remove()` or any other helper function — implement the full deallocation directly inside `~bst()`.
-  3. Set `root = nullptr` and `size = 0` when finished.
+  3. Set `root = NULL` and `size = 0` when finished.
 
 ---
 
@@ -65,7 +65,7 @@ public:
 ---
 
 ### D. AVL Node Rotation & Rebalancing — 10 points
-Consider an AVL Tree node with cached `height` (where a leaf has `height = 0` and `nullptr` has height `-1`):
+Consider an AVL Tree node with cached `height` (where a leaf has `height = 0` and `NULL` has height `-1`):
 
 ```cpp
 struct avlNode {
@@ -73,7 +73,7 @@ struct avlNode {
     int height;
     avlNode* left;
     avlNode* right;
-    avlNode(int x) : item(x), height(0), left(nullptr), right(nullptr) {}
+    avlNode(int x) : item(x), height(0), left(NULL), right(NULL) {}
 };
 ```
 
