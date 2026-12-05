@@ -4,7 +4,7 @@ This folder is built specifically for **CMSC 123 Data Structures Long Exams**, m
 
 | Exam Section | Weight | What the Professor Tests | Golden Rule |
 | :--- | :---: | :--- | :--- |
-| **Part 1: Implementation** | **50 pts** | Writing or modifying the **internals** of a Tree / BST / AVL / Splay class under **twists & constraints** (e.g., *no duplicates without calling `search`*, *direct `~BST()` in $O(1)$ extra space without calling `remove`*, *maintaining extra pointers/fields like `parent`, `child`, `height`, or `subtreeSize`*, *parent-pointer `successor`*, *all 4 AVL rotations + delete*, *left-associative expression trees*). | You **DO** access `private` members (`root`, `left`, `right`, `parent`, `height`, `balance`, `size`), and you **MUST** obey every time/space/helper-ban constraint! |
+| **Part 1: Implementation** | **50 pts** | Writing or modifying the **internals** of a Tree / BST / AVL class under **twists & constraints** (e.g., *no duplicates without calling `search`*, *direct `~BST()` in $O(1)$ extra space without calling `remove`*, *maintaining extra pointers/fields like `parent`, `child`, `height`, or `subtreeSize`*, *parent-pointer `successor`*, *all 4 AVL rotations + delete*, *left-associative expression trees*). | You **DO** access `private` members (`root`, `left`, `right`, `parent`, `height`, `balance`, `size`), and you **MUST** obey every time/space/helper-ban constraint! |
 | **Part 2: Application** | **50 pts** | Solving applied problems using **ONLY the public ADT operations** listed in the exam table (often combining `BST` / `AVL` with `Queue`, `Stack`, or `List`), plus **explaining time complexity in full** under different underlying implementations. | **NEVER** touch private internals (`root`, `Node*`, `left`/`right`). Treat every ADT as a black box and call **only** the allowed operations! |
 
 ---
@@ -25,18 +25,18 @@ Unless a prompt specifies otherwise, assume these black-box operations are avail
 
 ## Complexity Comparison Cheat Sheet (Classic Part 2C Exam Question!)
 
-Professors love asking: *"What is the time complexity of your ADT solution if the structure was implemented using (a) an Unsorted Linked List, (b) a Sorted Array/Vector, (c) an Unbalanced BST, (d) an AVL Tree, or (e) a Splay Tree? Explain in full."*
+Professors love asking: *"What is the time complexity of your ADT solution if the structure was implemented using (a) an Unsorted Linked List, (b) a Sorted Array/Vector, (c) an Unbalanced BST, or (d) an AVL Tree? Explain in full."*
 
 Let $n$ = number of stored keys, $h$ = tree height:
 
-| Operation | Unsorted Linked List | Sorted Array / Vector | Unbalanced BST | AVL Tree | Splay Tree |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`search(x)`** | $O(n)$ | $O(\log n)$ (binary search) | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** | $O(\log n)$ amortized / $O(n)$ worst |
-| **`insert(x)`** | $O(1)$ *(or $O(n)$ if no-dups)* | $O(n)$ *(shifting)* | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** | $O(\log n)$ amortized |
-| **`remove(x)`** | $O(n)$ | $O(n)$ *(shifting)* | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** | $O(\log n)$ amortized |
-| **`minimum()` / `maximum()`** | $O(n)$ | $O(1)$ (`a[0]`, `a[n-1]`) | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** | $O(\log n)$ amortized |
-| **`getItem(pos)`** *(List)* | $O(n)$ *(walk from head)* | $O(1)$ *(random access)* | — | — | — |
-| **Main Weakness** | Linear search | $O(n)$ shift on insert/delete | **Sorted inserts** create skewed chain ($h = n - 1$) | Rotation overhead + `height`/`balance` metadata | Single worst-case op can still be $O(n)$ |
+| Operation | Unsorted Linked List | Sorted Array / Vector | Unbalanced BST | AVL Tree |
+| :--- | :---: | :---: | :---: | :---: |
+| **`search(x)`** | $O(n)$ | $O(\log n)$ (binary search) | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** |
+| **`insert(x)`** | $O(1)$ *(or $O(n)$ if no-dups)* | $O(n)$ *(shifting)* | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** |
+| **`remove(x)`** | $O(n)$ | $O(n)$ *(shifting)* | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** |
+| **`minimum()` / `maximum()`** | $O(n)$ | $O(1)$ (`a[0]`, `a[n-1]`) | Avg $O(\log n)$ / **Worst $O(n)$** | **$O(\log n)$ worst** |
+| **`getItem(pos)`** *(List)* | $O(n)$ *(walk from head)* | $O(1)$ *(random access)* | — | — |
+| **Main Weakness** | Linear search | $O(n)$ shift on insert/delete | **Sorted inserts** create skewed chain ($h = n - 1$) | Rotation overhead + `height`/`balance` metadata |
 
 > **Exam Tip:** Whenever a Part 2C question asks *"Explain in full"*, explicitly state:
 > 1. How many times **each ADT operation** is called in your loop,
@@ -54,7 +54,6 @@ Let $n$ = number of stored keys, $h$ = tree height:
 | 03 | **Augmented BST with `subtreeSize` ($O(h)$ `kthSmallest` & `rank`)** — maintaining an extra invariant field on every `insert` and `remove` (modeled on the exam's `mid`-pointer twist!) | [Guide](implementation/03-bst-augmented-subtree-size-kth.md) | [Code](implementation/03-bst-augmented-subtree-size-kth.cpp) |
 | 04 | **Complete AVL Rotations & Delete (`avl.cpp` / MP 12 Style)** — all 4 rotations (`LL`, `RR`, `LR`, `RL`), bottom-up `remove`, and comparison-counted `search` | [Guide](implementation/04-avl-complete-rotations-and-delete.md) | [Code](implementation/04-avl-complete-rotations-and-delete.cpp) |
 | 05 | **Left-Associative Expression Tree Builder & Evaluator (MP 10 Style)** — builds an expression tree from unparenthesized infix (`100/2/5/5/2*100`), outputs prefix, postfix, and exact value | [Guide](implementation/05-expression-tree-build-and-eval.md) | [Code](implementation/05-expression-tree-build-and-eval.cpp) |
-| 06 | **Splay Tree (`access`, `split`, `join`, `insert`, `remove`)** — full implementation of lecture slides 415–491 with `zig`, `zig-zig`, and `zig-zag` | [Guide](implementation/06-splay-tree-access-split-join.md) | [Code](implementation/06-splay-tree-access-split-join.cpp) |
 
 ---
 
@@ -67,7 +66,7 @@ Let $n$ = number of stored keys, $h$ = tree height:
 | 03 | **Binary Tree Level Stats & Zigzag Order** (`BinaryTree` + `Queue` + `Stack` ADTs) | [Guide](application/03-tree-level-stats-and-zigzag-adt.md) | [Code](application/03-tree-level-stats-and-zigzag-adt.cpp) |
 | 04 | **Closest Value, Floor & Ceiling Queries** (`BST` + `Queue` ADTs) | [Guide](application/04-bst-floor-ceil-and-closest-stream-adt.md) | [Code](application/04-bst-floor-ceil-and-closest-stream-adt.cpp) |
 | 05 | **Balanced Braces, Infix-to-Postfix & Expression Evaluator** (`Stack` + `Queue` ADTs) | [Guide](application/05-balanced-expr-and-postfix-eval-adt.md) | [Code](application/05-balanced-expr-and-postfix-eval-adt.cpp) |
-| 06 | **Exam 2C Complexity Showdown** (`kSmallestUnique` analyzed across Unsorted List, Sorted Array, Unbalanced BST, AVL, and Splay) | [Guide](application/06-complexity-comparison-showdown.md) | [Code](application/06-complexity-comparison-showdown.cpp) |
+| 06 | **Exam 2C Complexity Showdown** (`kSmallestUnique` analyzed across Unsorted List, Sorted Array, Unbalanced BST, and AVL) | [Guide](application/06-complexity-comparison-showdown.md) | [Code](application/06-complexity-comparison-showdown.cpp) |
 
 ---
 

@@ -1,4 +1,4 @@
-# Part 2 — 06. Exam 2C Complexity Showdown (List vs. Unbalanced BST vs. AVL vs. Splay)
+# Part 2 — 06. Exam 2C Complexity Showdown (List vs. Unbalanced BST vs. AVL)
 
 - **Exam Style:** Part 2C — Application + **Full Implementation-Dependent Complexity Proof** (modeled directly on CMSC 123 Exam 2C: *"code, then explain the time complexity in full across different underlying implementations!"*)
 
@@ -10,7 +10,7 @@ Implement `Queue kSmallestUnique(List &items, int k)` using ONLY public ADT oper
 - Returns a `Queue` of the **`k` smallest distinct integers** from `items` in ascending order (leaving `items` unmodified).
 - **Written Analysis:** Explain in full the time complexity of your solution under every combination of:
   1. `List` implemented as an **Array / Vector** vs. a **Singly/Doubly Linked List**.
-  2. `OrderedSet` implemented as an **Unsorted Linked List**, **Sorted Array**, **Unbalanced BST**, **AVL Tree**, or **Splay Tree**.
+  2. `OrderedSet` implemented as an **Unsorted Linked List**, **Sorted Array**, **Unbalanced BST**, or **AVL Tree**.
 
 ---
 
@@ -36,7 +36,6 @@ Let $n = \text{items.getSize()}$ and $1 \le k \le n$. Our algorithm runs two pha
 | **Unbalanced BST (Average)** | $O(\log n)$ | $O(\log n)$ | $O((n+k)\log n) = O(n \log n)$ | $O(n \log n)$ | $O(n^2)$ |
 | **Unbalanced BST (Worst — sorted input!)** | $O(n)$ *(height $h=n-1$)* | $O(n)$ | **$O(n^2)$** | **$O(n^2)$** | $O(n^2)$ |
 | **AVL Tree (Worst Case)** | **$O(\log n)$** | **$O(\log n)$** | **$O(n \log n)$** | **$O(n \log n)$** | $O(n^2)$ |
-| **Splay Tree (Amortized)** | $O(\log n)$ amort. | $O(\log n)$ amort. | $O(n \log n)$ amort. | $O(n \log n)$ amort. | $O(n^2)$ |
 
 ---
 
