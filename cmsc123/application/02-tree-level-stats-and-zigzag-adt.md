@@ -1,4 +1,4 @@
-# Part 2 — 03. Binary Tree Level Stats & Zigzag Order (Queue + Stack ADTs)
+# Part 2 — 02. Binary Tree Level Stats & Zigzag Order (Queue + Stack ADTs)
 
 - **Exam Style:** Part 2 — Application (combining `Queue` and `Stack` ADTs with tree traversal!)
 - **Allowed ADTs:** `Queue` (`enqueue`, `dequeue`, `front`, `isEmpty`, `getSize`) + `Stack` (`push`, `pop`, `top`, `isEmpty`).
@@ -28,4 +28,4 @@ Given the root of a binary tree:
 ---
 
 ## Implementation
-- **C++ Solution:** [03-tree-level-stats-and-zigzag-adt.cpp](03-tree-level-stats-and-zigzag-adt.cpp)
+- **C++ Solution:** [02-tree-level-stats-and-zigzag-adt.cpp](02-tree-level-stats-and-zigzag-adt.cpp)

@@ -1,7 +1,6 @@
 #include <cassert>
 #include <iostream>
 #include <queue>
-#include <set>
 #include <vector>
 
 using namespace std;
@@ -9,15 +8,90 @@ using namespace std;
 // Black-box ADT wrappers exposing ONLY exam-table operations
 class BSTADT {
 private:
-    set<int> data;
+    class Node {
+    public:
+        int item;
+        Node *left, *right;
+        Node(int x) : item(x), left(NULL), right(NULL) {}
+    };
+
+    Node *root;
+    int size;
+
+    void destroy(Node *n) {
+        if (n == NULL) return;
+        destroy(n->left);
+        destroy(n->right);
+        delete n;
+    }
+
 public:
-    void insert(int x) { data.insert(x); }
-    void remove(int x) { data.erase(x); }
-    bool search(int x) { return data.find(x) != data.end(); }
-    int minimum() { return *data.begin(); }
-    int maximum() { return *data.rbegin(); }
-    bool isEmpty() { return data.empty(); }
-    int getSize() { return (int)data.size(); }
+    BSTADT() : root(NULL), size(0) {}
+    ~BSTADT() { destroy(root); root = NULL; size = 0; }
+
+    void insert(int x) {
+        if (root == NULL) { root = new Node(x); size++; return; }
+        Node *curr = root, *prev = NULL;
+        while (curr != NULL) {
+            prev = curr;
+            if (x == curr->item) return;
+            curr = (x < curr->item) ? curr->left : curr->right;
+        }
+        Node *n = new Node(x);
+        if (x < prev->item) prev->left = n;
+        else prev->right = n;
+        size++;
+    }
+
+    void remove(int x) {
+        Node *curr = root, *prev = NULL;
+        while (curr != NULL && curr->item != x) {
+            prev = curr;
+            curr = (x < curr->item) ? curr->left : curr->right;
+        }
+        if (curr == NULL) return;
+        if (curr->left != NULL && curr->right != NULL) {
+            Node *succParent = curr;
+            Node *succ = curr->right;
+            while (succ->left != NULL) {
+                succParent = succ;
+                succ = succ->left;
+            }
+            curr->item = succ->item;
+            prev = succParent;
+            curr = succ;
+        }
+        Node *child = (curr->left != NULL) ? curr->left : curr->right;
+        if (prev == NULL) root = child;
+        else if (prev->left == curr) prev->left = child;
+        else prev->right = child;
+        delete curr;
+        size--;
+    }
+
+    bool search(int x) {
+        Node *curr = root;
+        while (curr != NULL) {
+            if (x == curr->item) return true;
+            curr = (x < curr->item) ? curr->left : curr->right;
+        }
+        return false;
+    }
+
+    int minimum() {
+        Node *curr = root;
+        while (curr->left != NULL) curr = curr->left;
+        return curr->item;
+    }
+
+    int maximum() {
+        Node *curr = root;
+        while (curr->right != NULL) curr = curr->right;
+        return curr->item;
+    }
+
+    bool isEmpty() { return size == 0; }
+    int getSize() { return size; }
 };
 
 class QueueADT {

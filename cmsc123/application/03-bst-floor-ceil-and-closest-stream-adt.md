@@ -1,4 +1,4 @@
-# Part 2 — 04. Closest Value, Floor & Ceiling Queries (BST ADT)
+# Part 2 — 03. Closest Value, Floor & Ceiling Queries (BST ADT)
 
 - **Exam Style:** Part 2 — Application (strictly public ADT operations — using `insert`, `remove`, `search`, `successor`, `predecessor`!)
 - **Allowed ADTs:** `BST` (`insert`, `remove`, `search`, `hasSuccessor`, `successor`, `hasPredecessor`, `predecessor`, `isEmpty`).
@@ -32,4 +32,4 @@ When `BST` exposes `search`, `insert`, `remove`, `predecessor`, and `successor`:
 ---
 
 ## Implementation
-- **C++ Solution:** [04-bst-floor-ceil-and-closest-stream-adt.cpp](04-bst-floor-ceil-and-closest-stream-adt.cpp)
+- **C++ Solution:** [03-bst-floor-ceil-and-closest-stream-adt.cpp](03-bst-floor-ceil-and-closest-stream-adt.cpp)

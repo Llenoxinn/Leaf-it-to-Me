@@ -1,4 +1,4 @@
-# Part 2 — 05. Balanced Braces, Infix-to-Postfix & Expression Evaluator (Stack + Queue ADTs)
+# Part 2 — 04. Balanced Braces, Infix-to-Postfix & Expression Evaluator (Stack + Queue ADTs)
 
 - **Exam Style:** Part 2 — Application (bridges Exam 2A's unmatched-braces problem + lecture Expression Tree reading assignment!)
 - **Allowed ADTs:** `Stack` (`push`, `pop`, `top`, `isEmpty`) + `Queue` (`enqueue`, `dequeue`, `front`, `isEmpty`).
@@ -32,4 +32,4 @@
 ---
 
 ## Implementation
-- **C++ Solution:** [05-balanced-expr-and-postfix-eval-adt.cpp](05-balanced-expr-and-postfix-eval-adt.cpp)
+- **C++ Solution:** [04-balanced-expr-and-postfix-eval-adt.cpp](04-balanced-expr-and-postfix-eval-adt.cpp)

@@ -13,7 +13,7 @@ This folder is built specifically for **CMSC 123 Data Structures Long Exams**, m
 
 Unless a prompt specifies otherwise, assume these black-box operations are available (all ADTs also have `getSize()` and `isEmpty()`):
 
-| `BST` / `AVL` (Ordered Set ADT) | `Queue` | `Stack` | `List` |
+| `BST` / `AVL` (Unique Keys) | `Queue` | `Stack` | `List` |
 | :--- | :--- | :--- | :--- |
 | `insert(x)` | `enqueue(x)` | `push(x)` | `insert(x, pos)`, `push_front(x)`, `push_back(x)` |
 | `remove(x)` | `dequeue()` | `pop()` | `erase(pos)`, `pop_front()`, `pop_back()` |
@@ -62,11 +62,10 @@ Let $n$ = number of stored keys, $h$ = tree height:
 | # | Problem & Allowed ADTs | Guide & Analysis | C++ Code |
 | :---: | :--- | :--- | :--- |
 | 01 | **Deduplicate, Sort & Range-Extract `[lo, hi]`** (`BST` + `Queue` ADTs) | [Guide](application/01-bst-dedup-sort-and-range-extract.md) | [Code](application/01-bst-dedup-sort-and-range-extract.cpp) |
-| 02 | **Ordered Set Operations: `areEqualSets`, `intersection`, `setDifference`** (`BST` ADT only, non-destructive!) | [Guide](application/02-bst-set-operations-adt.md) | [Code](application/02-bst-set-operations-adt.cpp) |
-| 03 | **Binary Tree Level Stats & Zigzag Order** (`BinaryTree` + `Queue` + `Stack` ADTs) | [Guide](application/03-tree-level-stats-and-zigzag-adt.md) | [Code](application/03-tree-level-stats-and-zigzag-adt.cpp) |
-| 04 | **Closest Value, Floor & Ceiling Queries** (`BST` + `Queue` ADTs) | [Guide](application/04-bst-floor-ceil-and-closest-stream-adt.md) | [Code](application/04-bst-floor-ceil-and-closest-stream-adt.cpp) |
-| 05 | **Balanced Braces, Infix-to-Postfix & Expression Evaluator** (`Stack` + `Queue` ADTs) | [Guide](application/05-balanced-expr-and-postfix-eval-adt.md) | [Code](application/05-balanced-expr-and-postfix-eval-adt.cpp) |
-| 06 | **Exam 2C Complexity Showdown** (`kSmallestUnique` analyzed across Unsorted List, Sorted Array, Unbalanced BST, and AVL) | [Guide](application/06-complexity-comparison-showdown.md) | [Code](application/06-complexity-comparison-showdown.cpp) |
+| 02 | **Binary Tree Level Stats & Zigzag Order** (`BinaryTree` + `Queue` + `Stack` ADTs) | [Guide](application/02-tree-level-stats-and-zigzag-adt.md) | [Code](application/02-tree-level-stats-and-zigzag-adt.cpp) |
+| 03 | **Closest Value, Floor & Ceiling Queries** (`BST` ADT) | [Guide](application/03-bst-floor-ceil-and-closest-stream-adt.md) | [Code](application/03-bst-floor-ceil-and-closest-stream-adt.cpp) |
+| 04 | **Balanced Braces, Infix-to-Postfix & Expression Evaluator** (`Stack` + `Queue` ADTs) | [Guide](application/04-balanced-expr-and-postfix-eval-adt.md) | [Code](application/04-balanced-expr-and-postfix-eval-adt.cpp) |
+| 05 | **Exam 2C Complexity Showdown** (`kSmallestUnique` analyzed across Unsorted List, Sorted Array, Unbalanced BST, and AVL) | [Guide](application/05-complexity-comparison-showdown.md) | [Code](application/05-complexity-comparison-showdown.cpp) |
 
 ---
 

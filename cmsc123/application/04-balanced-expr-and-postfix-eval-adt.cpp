@@ -35,24 +35,25 @@ bool matches(char open, char close) {
            (open == '{' && close == '}');
 }
 
+void decCount(char c, int &openParen, int &openBrack, int &openCurly) {
+    if (c == '(') openParen--;
+    else if (c == '[') openBrack--;
+    else if (c == '{') openCurly--;
+}
+
+bool hasMatch(char close, int openParen, int openBrack, int openCurly) {
+    if (close == ')') return openParen > 0;
+    if (close == ']') return openBrack > 0;
+    if (close == '}') return openCurly > 0;
+    return false;
+}
+
 // Modeled directly on CMSC 123 Exam 2A!
 // Runs in strict O(n) time: tracking how many of each opener are on the stack
 // lets us know in O(1) whether a matching opener exists deeper in the stack.
 string markUnmatchedBraces(string s) {
     StackADT<int> openIdx;
     int openParen = 0, openBrack = 0, openCurly = 0;
-
-    auto decCount = [&](char c) {
-        if (c == '(') openParen--;
-        else if (c == '[') openBrack--;
-        else if (c == '{') openCurly--;
-    };
-    auto hasMatch = [&](char close) {
-        if (close == ')') return openParen > 0;
-        if (close == ']') return openBrack > 0;
-        if (close == '}') return openCurly > 0;
-        return false;
-    };
 
     for (int i = 0; i < (int)s.size(); i++) {
         char c = s[i];
@@ -66,7 +67,7 @@ string markUnmatchedBraces(string s) {
             openIdx.push(i);
             openCurly++;
         } else if (c == ')' || c == ']' || c == '}') {
-            if (!hasMatch(c)) {
+            if (!hasMatch(c, openParen, openBrack, openCurly)) {
                 // No matching opener anywhere on the stack -> this closer is unmatched
                 s[i] = '#';
             } else {
@@ -74,11 +75,11 @@ string markUnmatchedBraces(string s) {
                 while (!openIdx.isEmpty() && !matches(s[openIdx.top()], c)) {
                     int bad = openIdx.top();
                     openIdx.pop();
-                    decCount(s[bad]);
+                    decCount(s[bad], openParen, openBrack, openCurly);
                     s[bad] = '#';
                 }
                 if (!openIdx.isEmpty()) {
-                    decCount(s[openIdx.top()]);
+                    decCount(s[openIdx.top()], openParen, openBrack, openCurly);
                     openIdx.pop();
                 }
             }
@@ -154,6 +155,6 @@ int main() {
     // Infix evaluation via Stack + Queue ADTs: (2+3*4)+((5*2+1)*3) = 47
     assert(evaluateInfixADT("(2+3*4)+((5*2+1)*3)") == 47);
 
-    cout << "Part 2.05 ADT Unmatched Braces & Infix Evaluator: passed\n";
+    cout << "Part 2.04 ADT Unmatched Braces & Infix Evaluator: passed\n";
     return 0;
 }

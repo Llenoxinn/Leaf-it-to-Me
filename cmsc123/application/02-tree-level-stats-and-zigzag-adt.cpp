@@ -104,7 +104,7 @@ int main() {
     assert(maxPerLevel(r) == expMax);
     assert(zigzagOrder(r) == expZig);
 
-    cout << "Part 2.03 ADT Level Stats & Zigzag: passed\n";
+    cout << "Part 2.02 ADT Level Stats & Zigzag: passed\n";
     destroyTree(r);
     return 0;
 }

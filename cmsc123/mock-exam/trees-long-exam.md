@@ -87,7 +87,7 @@ Implement:
 
 ## 2. (50 points) Application
 
-Given the operations below available for the **Ordered Set (`BST` / `AVL`)**, **Queue**, **Stack**, and **List** ADTs, implement the following functions. You may use one or more ADTs (or a combination of them) in your solutions. **Assume all ADTs also have `getSize()` and `isEmpty()`, and you may ONLY use the public operations listed below.**
+Given the operations below available for the **`BST` / `AVL`**, **Queue**, **Stack**, and **List** ADTs, implement the following functions. You may use one or more ADTs (or a combination of them) in your solutions. **Assume all ADTs also have `getSize()` and `isEmpty()`, and you may ONLY use the public operations listed below.**
 
 | `BST` / `AVL` (Unique Keys) | `Queue` | `Stack` | `List` |
 | :--- | :--- | :--- | :--- |
@@ -104,12 +104,12 @@ Given the operations below available for the **Ordered Set (`BST` / `AVL`)**, **
 ### A. `List rangeExtract(BST& T, int lo, int hi)` — 15 points
 Given a `BST` `T` and two integers `lo` and `hi` (`lo <= hi`), return a `List` containing all elements `x` in `T` such that `lo <= x <= hi` in **strictly increasing order**.
 - Example: If `T` contains `{15, 4, 22, 8, 12, 30, 19}` and `lo = 8, hi = 20`, return `[8, 12, 15, 19]`.
-- **Constraint:** When `rangeExtract` finishes, `T` must still contain its **exact original set of elements** (non-destructive!).
+- **Constraint:** When `rangeExtract` finishes, `T` must still contain its **exact original elements** (non-destructive!).
 
 ---
 
 ### B. `bool hasSameElements(BST& A, BST& B)` — 10 points
-Write a function that returns `true` if `BST` `A` and `BST` `B` contain the **exact same set of integers**, and `false` otherwise.
+Write a function that returns `true` if `BST` `A` and `BST` `B` contain the **exact same integers**, and `false` otherwise.
 - **Constraints:**
   1. Use ONLY the public `BST` and `Queue` operations listed in the table.
   2. When the function finishes, **both `A` and `B` must be restored** to their original contents (even when returning `false` early!).

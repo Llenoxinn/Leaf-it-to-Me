@@ -330,7 +330,7 @@ List rangeExtract(BST& T, int lo, int hi) {
       if (x >= lo) result.push_back(x);
   }
   ```
-- **Restore trap (worth knowing for BSTs):** Re-inserting `backup` in sorted order restores the exact **set of elements**, though on an *unbalanced* BST sorted re-insertion creates a right-skewed shape. Under the ADT contract ("exact original set of elements"), `backup` Queue restoration is 100% valid (and if `T` is an AVL Tree, it remains balanced!).
+- **Restore trap (worth knowing for BSTs):** Re-inserting `backup` in sorted order restores the exact **original elements**, though on an *unbalanced* BST sorted re-insertion creates a right-skewed shape. Under the ADT contract ("exact original elements"), `backup` Queue restoration is 100% valid (and if `T` is an AVL Tree, it remains balanced!).
 - **Complexity:** On a balanced BST/AVL, $O(n \log n)$ time and $O(n)$ space.
 - **Grading Breakdown (15 pts):**
   - Strictly public ADT ops only (zero pointer access): **4 pts**
