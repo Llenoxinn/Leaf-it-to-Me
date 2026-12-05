@@ -2,7 +2,6 @@
 #include <iostream>
 #include <queue>
 #include <stack>
-#include <vector>
 
 using namespace std;
 
@@ -36,9 +35,8 @@ public:
     bool isEmpty() { return s.empty(); }
 };
 
-vector<int> maxPerLevel(TreeNode *root) {
-    vector<int> ans;
-    if (root == NULL) return ans;
+void maxPerLevel(TreeNode *root, QueueADT<int> &out) {
+    if (root == NULL) return;
     QueueADT<TreeNode*> q;
     q.enqueue(root);
     while (!q.isEmpty()) {
@@ -51,14 +49,12 @@ vector<int> maxPerLevel(TreeNode *root) {
             if (curr->left != NULL) q.enqueue(curr->left);
             if (curr->right != NULL) q.enqueue(curr->right);
         }
-        ans.push_back(levelMax);
+        out.enqueue(levelMax);
     }
-    return ans;
 }
 
-vector<int> zigzagOrder(TreeNode *root) {
-    vector<int> ans;
-    if (root == NULL) return ans;
+void zigzagOrder(TreeNode *root, QueueADT<int> &out) {
+    if (root == NULL) return;
     QueueADT<TreeNode*> q;
     StackADT<int> rev;
     q.enqueue(root);
@@ -69,18 +65,17 @@ vector<int> zigzagOrder(TreeNode *root) {
         for (int i = 0; i < sz; i++) {
             TreeNode *curr = q.front();
             q.dequeue();
-            if (leftToRight) ans.push_back(curr->item);
+            if (leftToRight) out.enqueue(curr->item);
             else rev.push(curr->item);
             if (curr->left != NULL) q.enqueue(curr->left);
             if (curr->right != NULL) q.enqueue(curr->right);
         }
         while (!rev.isEmpty()) {
-            ans.push_back(rev.top());
+            out.enqueue(rev.top());
             rev.pop();
         }
         leftToRight = !leftToRight;
     }
-    return ans;
 }
 
 void destroyTree(TreeNode *n) {
@@ -99,10 +94,23 @@ int main() {
     r->right->left = new TreeNode(60);
     r->right->right = new TreeNode(70);
 
-    vector<int> expMax = {10, 30, 70};
-    vector<int> expZig = {10, 30, 20, 40, 50, 60, 70};
-    assert(maxPerLevel(r) == expMax);
-    assert(zigzagOrder(r) == expZig);
+    QueueADT<int> maxOut, zigOut;
+    maxPerLevel(r, maxOut);
+    zigzagOrder(r, zigOut);
+
+    int expMax[] = {10, 30, 70};
+    assert(maxOut.getSize() == 3);
+    for (int i = 0; i < 3; i++) {
+        assert(maxOut.front() == expMax[i]);
+        maxOut.dequeue();
+    }
+
+    int expZig[] = {10, 30, 20, 40, 50, 60, 70};
+    assert(zigOut.getSize() == 7);
+    for (int i = 0; i < 7; i++) {
+        assert(zigOut.front() == expZig[i]);
+        zigOut.dequeue();
+    }
 
     cout << "Part 2.02 ADT Level Stats & Zigzag: passed\n";
     destroyTree(r);

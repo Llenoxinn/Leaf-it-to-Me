@@ -96,13 +96,12 @@ public:
     bool isEmpty() { return q.empty(); }
 };
 
-QueueADT kSmallestUnique(ListADT &items, int k) {
+void kSmallestUnique(ListADT &items, int k, QueueADT &out) {
     BSTADT tree;
     int n = items.getSize();
     for (int i = 0; i < n; i++) {
         tree.insert(items.getItem(i));
     }
-    QueueADT out;
     int taken = 0;
     while (!tree.isEmpty() && taken < k) {
         int m = tree.minimum();
@@ -110,7 +109,6 @@ QueueADT kSmallestUnique(ListADT &items, int k) {
         out.enqueue(m);
         taken++;
     }
-    return out;
 }
 
 int main() {
@@ -118,12 +116,16 @@ int main() {
     int vals[] = {42, 7, 15, 7, 99, 3, 15, 1};
     for (int i = 0; i < 8; i++) items.push_back(vals[i]);
 
-    QueueADT res = kSmallestUnique(items, 4);
-    vector<int> got;
-    while (!res.isEmpty()) { got.push_back(res.front()); res.dequeue(); }
+    QueueADT res;
+    kSmallestUnique(items, 4, res);
 
-    vector<int> expected = {1, 3, 7, 15};
-    assert(got == expected);
+    int expected[] = {1, 3, 7, 15};
+    for (int i = 0; i < 4; i++) {
+        assert(!res.isEmpty());
+        assert(res.front() == expected[i]);
+        res.dequeue();
+    }
+    assert(res.isEmpty());
     assert(items.getSize() == 8); // input list unmodified
 
     cout << "Part 2.05 Exam 2C Complexity Showdown (kSmallestUnique): passed\n";

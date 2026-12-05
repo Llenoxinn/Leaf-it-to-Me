@@ -290,12 +290,11 @@ Inorder before: `T1 < x < T2 < y < T3`. Inorder after: `T1 < x < T2 < y < T3` (B
 
 ## Part 2: Application Solutions (50 points)
 
-### 2A. `List rangeExtract(BST& T, int lo, int hi)` — 15 points
+### 2A. `void rangeExtract(BST& T, int lo, int hi, List& result)` — 15 points
 
 #### Reference C++ Solution (Strictly Public ADT Ops, Non-Destructive)
 ```cpp
-List rangeExtract(BST& T, int lo, int hi) {
-    List result;
+void rangeExtract(BST& T, int lo, int hi, List& result) {
     Queue backup;
 
     // Drain T in strictly increasing order using repeated minimum() + remove()
@@ -314,8 +313,6 @@ List rangeExtract(BST& T, int lo, int hi) {
         T.insert(backup.front());
         backup.dequeue();
     }
-
-    return result;
 }
 ```
 
@@ -469,7 +466,7 @@ When a new tribute with rating `r` arrives:
 
 #### Reference C++ Solution
 ```cpp
-Queue<int> arenaSurvivors(Queue<int> arrivals, int D) {
+void arenaSurvivors(Queue<int>& arrivals, int D, Queue<int>& survivors) {
     AVL pool;
 
     while (!arrivals.isEmpty()) {
@@ -517,13 +514,11 @@ Queue<int> arenaSurvivors(Queue<int> arrivals, int D) {
     }
 
     // Output all remaining survivors in strictly increasing order
-    Queue<int> survivors;
     while (!pool.isEmpty()) {
         int x = pool.minimum();
         pool.remove(x);
         survivors.enqueue(x);
     }
-    return survivors;
 }
 ```
 
@@ -537,7 +532,7 @@ Queue<int> arenaSurvivors(Queue<int> arrivals, int D) {
 | `23` | `{20, 52}` | `pred=20` (3), `succ=52` (29) | **`20`** (diff 3) | duel `(23, 20)` $\rightarrow$ remove both | `{52}` |
 | `25` | `{52}` | `succ=52` (27) | none | keep `25` | `{25, 52}` |
 
-- Final returned `Queue`: **`[25, 52]`** (strictly increasing!).
+- Final `survivors` `Queue`: **`[25, 52]`** (strictly increasing!).
 
 #### Complexity Proof
 - Each of the $n$ arrivals performs at most **1 `insert`**, **1 `minimum`**, **1 `maximum`**, **1 `predecessor`**, **1 `successor`**, and **2 `remove`s** on the `AVL` tree.
@@ -550,7 +545,7 @@ Queue<int> arenaSurvivors(Queue<int> arrivals, int D) {
 - Using `AVL` (not unbalanced `BST` — unbalanced BST would degrade to $O(n^2)$ worst-case on sorted ratings!) and public ADT ops only: **3 pts**
 - Finding both `predecessor` and `successor` safely (checking `r != minimum()` and `r != maximum()` before calling `predecessor`/`successor`!): **5 pts**
 - Tie-breaking (`diff < bestDiff` so smaller rating wins) and checking `<= D`, removing both `r` and `best` on match: **4 pts**
-- Returning remaining survivors in strictly increasing order via `minimum()` + `remove()` within $O(n \log n)$: **3 pts**
+- Enqueuing remaining survivors into `survivors` in strictly increasing order via `minimum()` + `remove()` within $O(n \log n)$: **3 pts**
 
 ---
 

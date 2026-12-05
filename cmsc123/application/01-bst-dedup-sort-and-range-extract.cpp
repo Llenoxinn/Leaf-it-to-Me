@@ -1,7 +1,6 @@
 #include <cassert>
 #include <iostream>
 #include <queue>
-#include <vector>
 
 using namespace std;
 
@@ -120,8 +119,8 @@ void dedupSortQueue(QueueADT &q) {
     }
 }
 
-QueueADT extractInRange(BSTADT &tree, int lo, int hi) {
-    QueueADT backup, result;
+void extractInRange(BSTADT &tree, int lo, int hi, QueueADT &result) {
+    QueueADT backup;
     while (!tree.isEmpty()) {
         int m = tree.minimum();
         tree.remove(m);
@@ -132,27 +131,33 @@ QueueADT extractInRange(BSTADT &tree, int lo, int hi) {
         tree.insert(backup.front());
         backup.dequeue();
     }
-    return result;
 }
 
 int main() {
     QueueADT q;
-    for (int x : {40, 10, 25, 10, 40, 5, 30}) q.enqueue(x);
+    int input1[] = {40, 10, 25, 10, 40, 5, 30};
+    for (int i = 0; i < 7; i++) q.enqueue(input1[i]);
     dedupSortQueue(q);
 
-    vector<int> out;
-    while (!q.isEmpty()) { out.push_back(q.front()); q.dequeue(); }
-    vector<int> expected1 = {5, 10, 25, 30, 40};
-    assert(out == expected1);
+    int expected1[] = {5, 10, 25, 30, 40};
+    assert(q.getSize() == 5);
+    for (int i = 0; i < 5; i++) {
+        assert(q.front() == expected1[i]);
+        q.dequeue();
+    }
 
     BSTADT tree;
-    for (int x : {50, 20, 70, 10, 30, 60, 80}) tree.insert(x);
-    QueueADT rng = extractInRange(tree, 20, 65);
+    int input2[] = {50, 20, 70, 10, 30, 60, 80};
+    for (int i = 0; i < 7; i++) tree.insert(input2[i]);
+    QueueADT rng;
+    extractInRange(tree, 20, 65, rng);
     assert(tree.getSize() == 7); // preserved!
-    vector<int> out2;
-    while (!rng.isEmpty()) { out2.push_back(rng.front()); rng.dequeue(); }
-    vector<int> expected2 = {20, 30, 50, 60};
-    assert(out2 == expected2);
+    int expected2[] = {20, 30, 50, 60};
+    assert(rng.getSize() == 4);
+    for (int i = 0; i < 4; i++) {
+        assert(rng.front() == expected2[i]);
+        rng.dequeue();
+    }
 
     cout << "Part 2.01 ADT dedupSortQueue & extractInRange: passed\n";
     return 0;

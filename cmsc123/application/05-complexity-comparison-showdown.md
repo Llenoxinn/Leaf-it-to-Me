@@ -6,8 +6,8 @@
 
 ## Problem Statement
 
-Implement `Queue kSmallestUnique(List &items, int k)` using ONLY public ADT operations (`List::getSize()`, `List::getItem(pos)`, `BST::insert(x)`, `BST::minimum()`, `BST::remove(x)`, `BST::isEmpty()`, `Queue::enqueue(x)`):
-- Returns a `Queue` of the **`k` smallest distinct integers** from `items` in ascending order (leaving `items` unmodified).
+Implement `void kSmallestUnique(List &items, int k, Queue &out)` using ONLY public ADT operations (`List::getSize()`, `List::getItem(pos)`, `BST::insert(x)`, `BST::minimum()`, `BST::remove(x)`, `BST::isEmpty()`, `Queue::enqueue(x)`):
+- Enqueues the **`k` smallest distinct integers** from `items` into the initially empty `Queue` `out` in ascending order (leaving `items` unmodified).
 - **Written Analysis:** Explain in full the time complexity of your solution under every combination of:
   1. `List` implemented as an **Array / Vector** vs. a **Singly/Doubly Linked List**.
   2. `BST` (unique-key search structure) implemented as an **Unsorted Linked List**, **Sorted Array**, **Unbalanced BST**, or **AVL Tree**.

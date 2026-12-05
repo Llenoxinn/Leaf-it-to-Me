@@ -7,9 +7,9 @@
 
 ## Problem Statement
 
-Given the root of a binary tree:
-1. **`vector<int> maxPerLevel(Node *root)`**: Return the maximum value at each depth using ONLY a `Queue` ADT.
-2. **`vector<int> zigzagOrder(Node *root)`**: Return nodes alternating **left-to-right** on even depths (`0, 2, 4...`) and **right-to-left** on odd depths (`1, 3, 5...`) using a `Queue` + `Stack` ADT (no `std::reverse`!).
+Given the root of a binary tree and an initially empty output `Queue` `out`:
+1. **`void maxPerLevel(Node *root, Queue &out)`**: Enqueue the maximum value at each depth into `out` using ONLY a `Queue` ADT.
+2. **`void zigzagOrder(Node *root, Queue &out)`**: Enqueue nodes into `out` alternating **left-to-right** on even depths (`0, 2, 4...`) and **right-to-left** on odd depths (`1, 3, 5...`) using a `Queue` + `Stack` ADT (no `std::reverse`!).
 
 ---
 

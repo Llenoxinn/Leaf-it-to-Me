@@ -51,7 +51,7 @@ bool hasMatch(char close, int openParen, int openBrack, int openCurly) {
 // Modeled directly on CMSC 123 Exam 2A!
 // Runs in strict O(n) time: tracking how many of each opener are on the stack
 // lets us know in O(1) whether a matching opener exists deeper in the stack.
-string markUnmatchedBraces(string s) {
+void markUnmatchedBraces(string &s) {
     StackADT<int> openIdx;
     int openParen = 0, openBrack = 0, openCurly = 0;
 
@@ -89,7 +89,6 @@ string markUnmatchedBraces(string s) {
         s[openIdx.top()] = '#';
         openIdx.pop();
     }
-    return s;
 }
 
 int prec(char op) {
@@ -148,9 +147,17 @@ int evaluateInfixADT(string expr) {
 
 int main() {
     // Exam 2A sample checks!
-    assert(markUnmatchedBraces("[{(}]") == "[{#}]");
-    assert(markUnmatchedBraces("((({}}") == "###{}#");
-    assert(markUnmatchedBraces("{[()]}") == "{[()]}");
+    string s1 = "[{(}]";
+    markUnmatchedBraces(s1);
+    assert(s1 == "[{#}]");
+
+    string s2 = "((({}}";
+    markUnmatchedBraces(s2);
+    assert(s2 == "###{}#");
+
+    string s3 = "{[()]}";
+    markUnmatchedBraces(s3);
+    assert(s3 == "{[()]}");
 
     // Infix evaluation via Stack + Queue ADTs: (2+3*4)+((5*2+1)*3) = 47
     assert(evaluateInfixADT("(2+3*4)+((5*2+1)*3)") == 47);

@@ -101,9 +101,9 @@ Given the operations below available for the **`BST` / `AVL`**, **Queue**, **Sta
 
 ---
 
-### A. `List rangeExtract(BST& T, int lo, int hi)` — 15 points
-Given a `BST` `T` and two integers `lo` and `hi` (`lo <= hi`), return a `List` containing all elements `x` in `T` such that `lo <= x <= hi` in **strictly increasing order**.
-- Example: If `T` contains `{15, 4, 22, 8, 12, 30, 19}` and `lo = 8, hi = 20`, return `[8, 12, 15, 19]`.
+### A. `void rangeExtract(BST& T, int lo, int hi, List& result)` — 15 points
+Given a `BST` `T`, two integers `lo` and `hi` (`lo <= hi`), and an initially empty `List` `result`, populate `result` with all elements `x` in `T` such that `lo <= x <= hi` in **strictly increasing order**.
+- Example: If `T` contains `{15, 4, 22, 8, 12, 30, 19}` and `lo = 8, hi = 20`, `result` becomes `[8, 12, 15, 19]`.
 - **Constraint:** When `rangeExtract` finishes, `T` must still contain its **exact original elements** (non-destructive!).
 
 ---
@@ -140,7 +140,7 @@ Whenever a new tribute with rating `r` arrives:
 4. Otherwise (the waiting pool is empty, or the closest tribute is farther than `D`):
    - Add `r` to the waiting pool.
 
-Write a function `Queue<int> arenaSurvivors(Queue<int> arrivals, int D)` that returns a `Queue<int>` of all **unpaired surviving tributes** remaining in the waiting pool after all $n$ arrivals have been processed, ordered in **strictly increasing rating order**.
+Write a function `void arenaSurvivors(Queue<int>& arrivals, int D, Queue<int>& survivors)` that populates the initially empty `Queue<int>` `survivors` with all **unpaired surviving tributes** remaining in the waiting pool after all $n$ arrivals have been processed, ordered in **strictly increasing rating order**.
 - You may use an **`AVL` Tree ADT** (with `insert`, `remove`, `search`, `minimum`, `maximum`, `successor`, `predecessor`, `getSize`, `isEmpty`) and **`Queue`** ADTs.
 - **Constraint:** Your solution must run in **$O(n \log n)$ time or better**!
 

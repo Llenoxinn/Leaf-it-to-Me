@@ -7,7 +7,7 @@
 
 ## Problem Statement
 
-1. **`string markUnmatchedBraces(string s)`** *(modeled directly on CMSC 123 Exam 2A!)*: Replace every unmatched brace among `()[]{}` with `'#'` using ONLY a `Stack` ADT.
+1. **`void markUnmatchedBraces(string &s)`** *(modeled directly on CMSC 123 Exam 2A!)*: Replace every unmatched brace in `s` among `()[]{}` with `'#'` in-place using ONLY a `Stack` ADT.
    - Exam samples:
      - `"[{(}]"` $\rightarrow$ `"[{#}]"` (`(` is unclosed inside `{...}`, while `{}` and `[]` still match!)
      - `"((({}}"` $\rightarrow$ `"###{}#"`
